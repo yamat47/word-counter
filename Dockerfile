@@ -1,9 +1,5 @@
 FROM node:26-bookworm-slim
 
-# Corepack installs the pnpm version named by "packageManager" in package.json.
-ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-RUN corepack enable pnpm
-
 WORKDIR /app
 
 # The node_modules volume is created from this directory and inherits its
@@ -12,12 +8,15 @@ RUN mkdir node_modules && chown node:node /app node_modules
 
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
-USER node
+# Node.js 25 and later ship without Corepack, so npm installs the pnpm version
+# named by "packageManager" in package.json. If the two differ, pnpm downloads
+# the named version again in every new container.
+COPY package.json /tmp/package.json
+RUN npm install -g "$(node -p "require('/tmp/package.json').packageManager")" \
+  && rm -rf /root/.npm /tmp/package.json \
+  && pnpm --version
 
-# pnpm fetches its own binary on first use. Running it here keeps that
-# download in the image; otherwise every new container repeats it.
-COPY package.json ./
-RUN corepack install && pnpm --version
+USER node
 
 ENTRYPOINT ["entrypoint.sh"]
 CMD ["pnpm", "dev"]
