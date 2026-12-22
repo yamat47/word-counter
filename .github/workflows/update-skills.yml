@@ -6,7 +6,7 @@ name: update skills
 
 on:
   schedule:
-    - cron: "0 0 1 * *" # monthly, like Dependabot
+    - cron: '0 0 1 * *' # monthly, like Dependabot
   workflow_dispatch:
 
 permissions: {}
