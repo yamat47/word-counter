@@ -3,8 +3,9 @@ description: Background knowledge (not a command) on framework-neutral TypeScrip
 license: MIT
 metadata:
     github-path: skills/typescript-idioms
-    github-ref: refs/tags/v1.8.0
+    github-ref: refs/tags/v1.17.0
     github-repo: https://github.com/yamat47/github-toolkit
+    github-repo-id: "1367099489"
     github-tree-sha: 5b497fd28a5616dac5de3b03b832b775d17d871d
 name: typescript-idioms
 ---
