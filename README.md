@@ -50,7 +50,7 @@ src/
   style.css
 index.html
 Dockerfile, compose.yaml, docker/   # development container
-.github/workflows/                  # CI and deployment
+.github/workflows/                  # CI, deployment, monthly update of the skills
 .claude/skills/                     # agent skills from yamat47/github-toolkit
 ```
 
